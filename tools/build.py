@@ -124,6 +124,28 @@ class Site:
         self.written.append(slug)
 
 
+LOCAL_PAGE = re.compile(r'((?:href="|url=))([A-Za-z0-9_\-]+)\.html(?=[#"])')
+
+
+def clean_links():
+    """Link to pages without ".html": robertocipolla.com/people, and the home
+    page as robertocipolla.com/ . GitHub Pages serves people.html for /people;
+    the old .html addresses keep working too. Content may use either form."""
+    pages = {p.stem for p in SITE.glob("*.html")}
+
+    def clean(m):
+        prefix, slug = m.group(1), m.group(2)
+        if slug not in pages:
+            return m.group(0)
+        return prefix + ("./" if slug == "index" else slug)
+
+    for page in SITE.glob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        new = LOCAL_PAGE.sub(clean, text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+
+
 def build():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -159,6 +181,8 @@ def build():
 
     for slug, target in site.cfg.get("redirects", {}).items():
         site.redirect(slug, target)
+
+    clean_links()
 
     print(f"Built {len(site.written)} pages into {SITE.relative_to(ROOT)}/ "
           f"({len(entries)} publications)", flush=True)

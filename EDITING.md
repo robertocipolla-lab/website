@@ -5,8 +5,9 @@ Change a file, and the site is rebuilt from it:
 
 - **On github.com:** open the file, click the pencil icon, edit, then
   **Commit changes**. The website updates itself a minute or two later.
-- **On your own computer:** edit the file, run `sh tools/build.sh`, and open
-  `site/index.html` in a browser to check it (see [Building](#building) below).
+- **On your own computer:** edit the file, run `sh tools/build.sh`, then
+  `python3 tools/preview.py` and open http://localhost:8000 to check it (see
+  [Building](#building) below).
 
 | To change…                         | Edit                              | Format    |
 |------------------------------------|-----------------------------------|-----------|
@@ -145,9 +146,10 @@ sh tools/build.sh
 ```
 
 The first run downloads three small Python packages into `tools/.venv`. The
-site appears in `site/`. To view it with working links, run
-`python3 -m http.server 8000 --directory site` and open
-http://localhost:8000.
+site appears in `site/`. To view it, run `python3 tools/preview.py` and open
+http://localhost:8000 (Ctrl-C stops it). Links between pages leave out
+".html" (robertocipolla.com/people), which this preview and GitHub both
+understand; opening the files directly from Finder does not.
 
 To refresh the Archive file lists from the archive folders on this computer:
 `sh tools/build.sh --scan-archive`.
