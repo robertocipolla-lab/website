@@ -6,7 +6,7 @@
 title: Professional Activities
 activities:
 - role: Director of
-  text: '[Toshiba''s Cambridge Research Laboratory](http://www.toshiba-europe.com/research/crl/).'
+  text: '[Toshiba''s Cambridge Research Laboratory](https://www.toshiba.eu/cambridge-research-laboratory/).'
 - role: Director of
   text: '[International Summer School on Computer Vision](https://icvss.dmi.unict.it/icvss2027/),'
   lines:
@@ -53,4 +53,4 @@ activities:
   - April 15-18, 1996
 - role: Conference Board Member
   lines:
-  - '[European Conference on Computer Vision]()'
+  - '[European Conference on Computer Vision](https://www.ecva.net/)'
