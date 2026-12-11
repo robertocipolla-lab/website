@@ -1,0 +1,10 @@
+  <section class="row g-4 align-items-center">
+    <div class="col-12 col-sm-4 col-md-3">
+      <img class="profile-photo" src="{{ page.photo }}" alt="{{ page.photo_alt | default('Roberto Cipolla') }}">
+    </div>
+    <div class="col-12 col-sm-8 col-md-9">
+      <h1 class="profile-name">{{ page.name }}</h1>
+      <!-- Name, photo and paragraph come from content/home.md. -->
+      {{ page.body | replace("<p>", '<p class="profile-intro">') }}
+    </div>
+  </section>

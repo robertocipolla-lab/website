@@ -1,0 +1,38 @@
+# Research topics: a heading, a picture (in static/images/) and a list of
+# links (Markdown: [text](address)).
+
+title: Research Topics
+topics:
+- title: 3D Shape from Uncalibrated Images
+  image: images/3Dshape.gif
+  links:
+  - '[Structure and motion from outlines](http://mi.eng.cam.ac.uk/~cipolla/publications/authoredBook/2000-CUP-Cipolla-book.pdf)'
+  - '[Multiview stereo and photometric stereo](http://www.eng.cam.ac.uk/news/digital-pygmalion-project-photographs-3d-computer-model)'
+  - '[Realtime non-rigid photometric stereo](http://mi.eng.cam.ac.uk/research/projects/VideoNormals/)'
+  - '[Single view reconstruction](http://mi.eng.cam.ac.uk/~cipolla/archive/Public-Understanding/2012-CUED-Metail.pdf)'
+- title: Object Detection, Recognition and Segmentation
+  image: images/segnet.png
+  links:
+  - '[Semantic Segmentation - SegNet](https://www.cam.ac.uk/research/news/teaching-machines-to-see-new-smartphone-based-system-could-accelerate-development-of-driverless-cars)'
+  - '[Contour-based object detection](http://www.eng.cam.ac.uk/news/alumnus-dr-jamie-shotton-and-development-kinect-xbox-360)'
+  - Video segmentation
+  - Face recognition from image sets
+- title: Computer Vision for Human-Computer Interaction
+  image: images/Hand-detection.gif
+  links:
+  - '[3D human shape and pose](https://www.youtube.com/user/ComputerVisionVideos/videos)'
+  - '[Hand detection and tracking](http://mi.eng.cam.ac.uk/~cipolla/archive/Public-Understanding/2003-CUED-Enginuity-3Dhand-tracking.pdf)'
+  - '[Realtime gesture recognition](http://mi.eng.cam.ac.uk/~cipolla/archive/Public-Understanding/2008-Toshiba-Gesture-Control.mpeg)'
+- title: Vision for Autonomous Systems
+  image: images/multi-task.jpg
+  links:
+  - '[Learning representations for driving](http://www.eng.cam.ac.uk/news/alumni-stories-meet-alex-kendall-autonomous-vehicle-pioneer-global-ambition)'
+  - '[Visual localisation](http://mi.eng.cam.ac.uk/~cipolla/archive/Presentations/2017-CVPR-Kendall-Visual-Localisation.pdf)'
+  - '[Obstacle avoidance and time to contact](https://www.youtube.com/user/ComputerVisionVideos/videos)'
+  - '[Robot hand-eye co-ordination](https://www.youtube.com/user/ComputerVisionVideos/videos)'
+- title: Applications of Computer Vision
+  image: images/metail.png
+  links:
+  - '[Computer vision and AR for wearables and mobile phones](https://www.zappar.com/)'
+  - '[Mobile computer vision for e-commerce and healthcare](http://mi.eng.cam.ac.uk/~cipolla/archive/Public-Understanding/2020-Diabetes-Montoring.pdf)'
+  - '[Visual inspection in ageing infrastructure](http://mi.eng.cam.ac.uk/~cipolla/research.htm)'

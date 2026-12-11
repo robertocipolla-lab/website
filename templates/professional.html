@@ -1,0 +1,7 @@
+<h1>{{ data.title }}</h1>
+<ul class="activity-list">
+{%- for a in data.activities %}
+<li><span class="activity">{{ a.role | e }}</span> {{ a.get('text', '') | inline_md }}
+{%- for line in a.get('lines', []) %}<br>{{ line | inline_md }}{% endfor %}</li>
+{%- endfor %}
+</ul>

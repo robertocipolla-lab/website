@@ -1,0 +1,20 @@
+# Large archives (about 1.5 GB, some files over GitHub's 100 MB limit).
+# They stay on disk and in the original backup; host them separately.
+/Presentations-Archive/
+/Public-Understanding-Archive/
+/Publications-Archive/
+/Cambridge-Server-Copy/
+
+# Mac and Windows clutter
+.DS_Store
+Thumbs.db
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Python virtual environment for tools/
+tools/.venv/
+
+# The built website (tools/build.sh makes it; GitHub builds its own copy)
+/site/

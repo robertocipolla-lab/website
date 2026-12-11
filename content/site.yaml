@@ -1,0 +1,39 @@
+# Settings for the whole site.
+
+# Shown at the top left of every page.
+name: Professor Roberto Cipolla
+
+# Browser-tab titles are "<page> | Roberto Cipolla"; the home page has its own.
+site_name: Roberto Cipolla
+home_title: Roberto Cipolla | Professor of Information Engineering
+
+# Footer: "Copyright © <from>–<this year> Roberto Cipolla".
+copyright_from: 2008
+
+# Main menu, in order. "also" lists pages without a menu item of their own
+# that highlight this item. Pages named "<page>_something" (publications_*,
+# archive_*) highlight it too.
+menu:
+  - {label: Home, page: index, also: [biography]}
+  - {label: People, page: people}
+  - {label: Publications, page: publications}
+  - {label: Research, page: research}
+  - {label: Teaching, page: teaching, also: [e6n, phdguide]}
+  - {label: Professional, page: professional, also: [cv]}
+  - {label: Archive, page: archive}
+  - {label: Contact, page: contact}
+
+# Second menu row on the publications pages.
+publications_menu:
+  - {label: Selected Papers, page: publications_selected}
+  - {label: Books, page: publications_books}
+  - {label: Journal Articles, page: publications_arts}
+  - {label: Conference Proceedings, page: publications_procs}
+  - {label: Invited Talks, page: publications_talks}
+  - {label: Other, page: publications_other}
+  - {label: All, page: publications_all}
+
+# Old addresses that now forward to a section of another page.
+redirects:
+  undergraduate: teaching.html#undergraduate
+  postgraduate: teaching.html#postgraduate

@@ -1,0 +1,4 @@
+# Python packages used by tools/build.py (installed into tools/.venv by tools/build.sh)
+Jinja2>=3.1,<4
+Markdown>=3.5,<4
+PyYAML>=6,<7

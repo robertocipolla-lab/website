@@ -1,0 +1,56 @@
+# Professional activities, newest/most important first.
+#   role:  shown first (e.g. "General Chair")
+#   text:  continues on the same line (optional; Markdown links allowed)
+#   lines: further lines, one per entry (optional)
+
+title: Professional Activities
+activities:
+- role: Director of
+  text: '[Toshiba''s Cambridge Research Laboratory](http://www.toshiba-europe.com/research/crl/).'
+- role: Director of
+  text: '[International Summer School on Computer Vision](https://icvss.dmi.unict.it/icvss2027/),'
+  lines:
+  - Next school will be in Scicli (Sicily) July 2027.
+- role: Fellow (FRS) of the
+  text: '[Royal Society](http://www.royalsociety.org/people/roberto-cipolla-35811/).'
+- role: Fellow (FREng) of the
+  text: '[Royal Academy of Engineering](http://www.raeng.org.uk/).'
+- role: Fellow (FIAPR) of the
+  text: '[International Association for Pattern Recognition](http://www.iapr.org/).'
+- role: Distinguished Fellow of the
+  text: '[British Machine Vision Association](http://www.bmva.org/).'
+- role: Fellow (FIET) and Chartered Engineer (CEng) of the
+  text: '[Institution of Engineering and Technology](http://www.theiet.org).'
+- role: Symposium Chair
+  lines:
+  - '[Rank Prize](https://www.rankprize.org/)'
+  - World Models and Physical Intelligence, November 2026
+  - Neural Rendering in Computer Vision, August 2022
+  - Geometry and Uncertainty in Deep Learning, August 2018
+- role: Co-organiser
+  lines:
+  - '[Medical Imaging meets Deep Learning Summer School](http://iplab.dmi.unict.it/miss18/)'
+  - Favignana (Sicily) 2014, 2016 and 2018
+- role: General Chair
+  lines:
+  - '[12th European Conference on Computer Vision](http://eccv2012.unifi.it/)'
+  - Firenze, Italy, October 7-13, 2012
+- role: Program Co-Chair
+  lines:
+  - '[International Conference on Computer Vision](http://www.iccv2009.org/)'
+  - Kyoto, Japan, October 2009
+- role: Chair
+  lines:
+  - '[9th IMA Conference on Mathematics of Surfaces](http://www.informatik.uni-trier.de/~ley/db/conf/ima-ms/ima-ms2000.html)'
+  - Cambridge, September 4-6, 2000
+- role: Co-Chair
+  lines:
+  - '[Royal Society Discussion Meeting on New Geometric Techniques in Computer Vision](http://svr-www.eng.cam.ac.uk/~cipolla/royal_society.html)'
+  - July 23-24, 1997
+- role: Organiser and Co-Chair
+  lines:
+  - '[European Conference on Computer Vision 1996](http://www.springeronline.com/sgw/cda/frontpage/0,11855,5-164-22-1470116-0,00.html)'
+  - April 15-18, 1996
+- role: Conference Board Member
+  lines:
+  - '[European Conference on Computer Vision]()'

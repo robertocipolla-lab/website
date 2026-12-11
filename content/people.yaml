@@ -1,0 +1,254 @@
+# People page. Sections appear in this order; an empty or missing section is
+# not shown.
+#   Current people: name, photo (in static/images/), link (optional).
+#   Past people: name, year, thesis (PhD graduates) or institution,
+#   link (optional), photo (kept, not shown).
+
+research_staff:
+- name: Dr Ignas Budvytis
+  photo: images/ignas.jpg
+  link: http://mi.eng.cam.ac.uk/~ib255/
+phd_students:
+- name: Chexuan Qiao
+  photo: images/chexuan.jpg
+  link: https://scholar.google.co.uk/citations?user=wMSOD-EAAAAJ&hl=en&oi=ao
+- name: Felix O'Mahony
+  photo: images/felix.jpg
+  link: https://felixomahony.github.io/
+- name: Thomas Yam
+  photo: images/thomas-yam.jpg
+  link: https://www.linkedin.com/in/thomas-yam-cy/
+phd_graduates:
+- name: Ollie Boyne
+  year: '2026'
+  thesis: Efficient 3D Reconstruction of Human Feet from Mobile Phone Images
+- name: Jonathan Roberts
+  year: '2026'
+  thesis: 'The Red Queen and the Golden Age: Empirical evaluations of frontier foundation models in an era of rapid progress'
+- name: Fei Xue
+  year: '2025'
+  thesis: Place Recognition Anywhere Model for Efficient Large-scale Localization
+- name: Florian Langer
+  year: '2024'
+  thesis: CAD Model-Based 3D Scene Reconstruction
+- name: Akash Sengupta
+  year: '2024'
+  thesis: Probabilistic Methods for Monocular 3D Human Reconstruction
+- name: Gwangbin Bae
+  year: '2023'
+  thesis: Learning Monocular Cues in 3D Reconstruction
+- name: Anthony Hu
+  year: '2022'
+  thesis: Neural World Models for Computer Vision
+- name: Benjamin Biggs
+  year: '2022'
+  thesis: Animal Reconstruction with 3D Morphable Models
+- name: Thomas Roddick
+  year: '2021'
+  thesis: Learning Birds-Eye-View Representations for Autonomous Driving
+- name: Marvin Teichmann
+  year: '2020'
+  thesis: Deep Structured Multi-Task Learning for Computer Vision in Autonomous Driving
+- name: Fotis Logothetis
+  year: '2019'
+  thesis: Detailed and practical 3D reconstruction with advanced photometric stereo modelling
+- name: Jonathan Parker
+  year: '2018'
+  thesis: Facial Expression Synthesis and Expressive Visual Speech Synthesis using Deep Learning
+- name: Alex Kendall
+  year: '2018'
+  thesis: Geometry and Uncertainty in Deep Learning
+- name: Yani Ioannou
+  year: '2018'
+  thesis: Structural Priors in Deep Neural Networks
+- name: Je Hyeong Hong
+  year: '2018'
+  thesis: Widening the basin of convergence for the bundle adjustment type of problems in computer vision
+- name: Simon Stent
+  year: '2017'
+  thesis: 'Image-based change detection: applications for smart infrastructure'
+- name: Sukrit Shankar
+  year: '2016'
+  thesis: Deep learning approaches for detecting, ranking and synthesizing visual attributes
+- name: Ujwal Bonde
+  year: '2016'
+  thesis: Robust object recognition from depth data
+- name: Rob Anderson
+  year: '2014'
+  thesis: Building an expressive text driven talking head
+- name: Tsz Ho Yu
+  year: '2013'
+  thesis: Classification and pose estimation of 3D shapes and human actions
+- name: Ignas Budvytis
+  year: '2013'
+  thesis: Graphical models for semi-supervised Video Segmentation
+- name: Paul McIlroy
+  year: '2012'
+  thesis: Texture ambiguity and occlusion in Live 3D reconstruction
+- name: Yu Chen
+  year: '2012'
+  thesis: Probabilistic Frameworks for Single View Reconstruction using Shape Priors
+- name: Fabio Viola
+  year: '2011'
+  thesis: Resolution-independent Image Models
+- name: Simon Taylor
+  year: '2011'
+  thesis: Fast Object Localisation for Mobile Augmented Reality Applications
+- name: Neill Campbell
+  year: '2010'
+  thesis: Automatic 3D model acquisition from uncalibrated images
+- name: Tom Woodley
+  year: '2010'
+  thesis: Visual Tracking using Offline and Online Learning
+- name: Matthew Johnson
+  year: '2008'
+  thesis: Semantic Segmentation and Image Search
+- name: Julia Lasserre
+  year: '2008'
+  thesis: Hybrids of Generative and Discriminative Methods for Machine Learning
+- name: Tae-Kyun Kim
+  year: '2008'
+  thesis: Discriminant Analysis of Patterns in Image Sets and Videos
+- name: Ramanan Navaratnam
+  year: '2007'
+  thesis: Probabilistic Human Body Pose Estimation from Monocular Images
+- name: Shu-Fai Wong
+  year: '2007'
+  thesis: Motion Recognition for Human-Computer Interfaces
+- name: Jamie Shotton
+  year: '2007'
+  thesis: Contour and texture for visual recognition of object categories
+- name: Ognjen Arandjelovic
+  year: '2007'
+  thesis: Face recognition from video
+- name: George Vogiatzis
+  year: '2006'
+  thesis: Visual estimation of shape, reflectance and illumination
+- name: Ollie Williams
+  year: '2005'
+  thesis: Bayesian learning for efficient visual inference
+- name: Nanthan Arasathanan
+  year: '2005'
+  thesis: Template-based pose estimation and tracking of 3D hand motion
+- name: Bjorn Stenger
+  year: '2004'
+  thesis: Model-based hand tracking using a hierarchical bayesian filter
+- name: Martin Weber
+  year: '2004'
+  thesis: Curve and surface reconstruction from images and sparse finite element level-sets
+- name: Duncan Robertson
+  year: '2004'
+  thesis: Recovering geometric models from photographs of architectural scenes
+- name: Kenneth Wong
+  year: '2001'
+  thesis: Structure and motion from silhouettes
+- name: Anthony Dick
+  year: '2001'
+  thesis: Modelling and interpretation of architecture from several images
+- name: Paul Smith
+  year: '2001'
+  thesis: Edge-based motion segmentation
+- name: Adrian Broadhurst
+  year: '2001'
+  thesis: A probabilistic framework for space carving
+- name: Paolo Mendonca
+  year: '2001'
+  thesis: 'Multiview Geometry: Profiles and Self-Calibration'
+- name: Antranig Basman
+  year: '1999'
+  thesis: Image Segmentation
+- name: Kin Choong Yow
+  year: '1998'
+  thesis: Automatic Human Face Localization
+- name: Nick Hollinghurst
+  year: '1997'
+  thesis: Uncalibrated stereo and hand-eye coordination
+- name: Johnathan Lawn
+  year: '1996'
+  thesis: Linear methods for camera motion recovery
+- name: Jun Sato
+  year: '1996'
+  thesis: Group invariance in the visual motion and matching of curves
+- name: Chin Chung Chiu
+  year: '1996'
+  thesis: Detection of occluding boundaries in spatiotemporal images
+- name: Tat-Jen Cham
+  year: '1996'
+  thesis: Geometric representation and grouping of image curves
+- name: Mark Wright
+  year: '1995'
+  thesis: Skeletonisation using an extended distance transform
+- name: Mark Hodgetts
+  year: '1995'
+  thesis: Design and implementation of a multiple Views 3D Object recognition system
+- name: Sven Vinther
+  year: '1995'
+  thesis: Active 3D object recognition using geometric invariants
+recent_postdocs:
+- name: Dr James Charles
+  institution: Co-founder of Blueye Limited, now at Apple
+- name: Dr Alex Kendall
+  institution: Founder and CEO Wayve
+- name: Dr Thomas Roddick
+  institution: Tesla - Autopilot
+- name: Dr Tomas Vojir
+  photo: images/tomas.png
+  institution: Czech Technical University
+- name: Dr Ankur Handa
+  photo: images/ankur.jpg
+  institution: Nvidia Research
+- name: Dr Viorica Patraucean
+  photo: images/viorica.jpg
+  institution: Google DeepMind
+- name: Dr Matthew Grimes
+  photo: images/matthew-grimes.jpg
+  institution: Google DeepMind
+- name: Dr Vijay Badrinarayanan
+  photo: images/vijay.jpg
+  institution: Wayve
+- name: Dr Damien Eads
+  institution: Wise.io (Machine Learning start-up)
+- name: Prof Fabio Galasso
+  institution: University of Rome - Sapienza
+- name: Prof Tae-Kyun Kim
+  photo: images/kim.jpg
+  institution: KAIST and Imperial College
+- name: Dr Nanthan Thayananthan
+  institution: Blue Crest Capital - London
+- name: Prof Gabriel Brostow
+  institution: UCL
+- name: Dr Julien Fauqueur
+  institution: Benevolent AI
+  photo: images/julien.jpg
+- name: Dr Carlos Hernandez
+  institution: Waymo and Google
+- name: Dr Ben Tordoff
+  institution: The MathWorks, Cambridge
+- name: Dr Marta Wilczkowiak
+  institution: Microsoft Mixed Reality and Ai labs
+- name: Prof Paolo Favaro
+  institution: Professor University of Bern, Switzerland
+- name: Dr Bjorn Stenger
+  institution: Rakuten, Japan
+- name: Prof Tom Drummond
+  institution: University of Melbourne, Australia
+- name: Dr Ezio Malis
+  institution: INRIA
+- name: Prof Jun Sato
+  institution: Professor, Nagoya Institute of Technology
+- name: Prof Edmond Boyer
+  institution: INRIA, France
+- name: Dr Nick Pears
+  institution: Reader, University of York
+- name: Prof Tat-Jen Cham
+  institution: NTU, Singapore
+- name: Dr Nicholas Hollinghurst
+  institution: Light Blue Optics, Cambridge
+- name: Prof Simeon Keates
+  institution: Dean, University of Greenwich, UK
+- name: Dr Gordon Fletcher
+  institution: Actuary and Consultant, Mercer Investment Consulting
+- name: Dr Gabriel Hamid
+  institution: Buhler Sortex, London
+- name: Robert Dowland
+  institution: ILM

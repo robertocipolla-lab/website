@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="Roberto Cipolla - Professor of Information Engineering">
+  <meta name="keywords" content="Roberto Cipolla, Information Engineering, Computer Vision, Machine Learning, Robotics">
+
+  <!-- Bootstrap 5 (layout grid, navbar), MIT-licensed -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css?v={{ css_version }}">
+  <!-- Tab icon: the one the old site used (mi.eng.cam.ac.uk/favicon.ico) -->
+  <link rel="icon" href="favicon.ico">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">{{ site.name }}</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav">
+{%- for item in menu %}
+          <li class="nav-item">
+            {%- if item.active %}<a class="nav-link active" aria-current="page" href="{{ item.page }}.html">{{ item.label }}</a>
+            {%- else %}<a class="nav-link" href="{{ item.page }}.html">{{ item.label }}</a>{% endif -%}
+          </li>
+{%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+{%- if submenu %}
+  <nav class="subnav" aria-label="Publications">
+    <div class="container">
+{%- for item in submenu %}
+      <a{% if item.active %} class="active" aria-current="page"{% endif %} href="{{ item.page }}.html">{{ item.label }}</a>
+{%- endfor %}
+    </div>
+  </nav>
+{%- endif %}
+</header>
+
+<main class="container {{ page_class }}">
+{{ content }}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="uni-logo" href="https://www.cam.ac.uk/"><img src="images/cam-logo.png" alt="University of Cambridge"></a>
+    <div class="footer-text">
+      <p class="mb-1">
+        | <a href="http://web-search.cam.ac.uk/?qp=url%3aeng.cam.ac.uk">Search</a>
+        | <a href="http://www.eng.cam.ac.uk/">CUED</a>
+        | <a href="http://www.cam.ac.uk/">Cambridge University</a> |
+      </p>
+      <p class="mb-0">Copyright <a href="http://www.eng.cam.ac.uk/copyright.html">&copy;</a> {{ copyright_years }} Roberto Cipolla</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script>
+  /* Spam protection: email addresses are stored reversed and split, and only
+     put together in the visitor's browser, so harvesting robots that read the
+     page source don't find them. Without JavaScript the "[at]" text shows. */
+  document.querySelectorAll('a.protected-email').forEach(function (a) {
+    var rev = function (s) { return s.split('').reverse().join(''); };
+    var addr = rev(a.dataset.u) + '@' + rev(a.dataset.d);
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+  });
+
+  /* Publications sub-menu on narrow screens: show the current page's link
+     and fade whichever edge has more links behind it. */
+  document.querySelectorAll('.subnav .container').forEach(function (bar) {
+    var active = bar.querySelector('a.active');
+    if (active && active.offsetLeft + active.offsetWidth > bar.clientWidth) {
+      bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+    }
+    var update = function () {
+      bar.classList.toggle('more-left', bar.scrollLeft > 2);
+      bar.classList.toggle('more-right', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
+    };
+    bar.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  /* The header stays at the top while scrolling, so links to a spot on a
+     page (e.g. teaching.html#undergraduate) stop just below it. */
+  var header = document.querySelector('.site-header');
+  if (header && window.ResizeObserver) {
+    new ResizeObserver(function () {
+      document.documentElement.style.scrollPaddingTop = (header.offsetHeight + 16) + 'px';
+    }).observe(header);
+  }
+</script>
+</body>
+</html>

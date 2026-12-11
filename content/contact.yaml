@@ -1,0 +1,25 @@
+# Contact page. Each section has a heading, address lines (Markdown links
+# allowed) and a table of details (label: value).
+
+title: Contact Details
+sections:
+- heading: Engineering Department
+  address:
+  - '[Department of Engineering](http://www.eng.cam.ac.uk)'
+  - '[University of Cambridge ](http://www.cam.ac.uk)'
+  - Cambridge
+  - CB2 1PZ
+  - England
+  details:
+    Room: BE-456 (Fallside Laboratory)
+    Mobile: +44 7801 227496
+    Administrator: +44 1223 332711
+    Email: cipolla ( @eng.cam.ac.uk )
+- heading: Jesus College
+  address:
+  - '[Jesus College](http://www.jesus.cam.ac.uk)'
+  - Cambridge
+  - CB5 8BL
+  details:
+    Room: 7cc4
+    Telephone: +44 1223 339478

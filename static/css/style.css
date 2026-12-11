@@ -1,0 +1,479 @@
+/* Roberto Cipolla — site styles
+   Colour scheme carried over from the original CUED-era site. */
+
+:root {
+  --rc-blue: #0099cc;       /* header/footer band */
+  --rc-blue-soft: #6699cc;  /* old menu buttons */
+  --rc-grey-rule: #cccccc;  /* thin rule under bands */
+  --rc-red: #990000;        /* headings, name */
+  --rc-link: #003399;       /* links */
+  --rc-text: #222222;
+  --rc-muted: #555555;
+
+  --bs-body-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bs-body-color: var(--rc-text);
+  --bs-link-color: var(--rc-link);
+  --bs-link-color-rgb: 0, 51, 153;
+  --bs-link-hover-color: var(--rc-red);
+  --bs-link-hover-color-rgb: 153, 0, 0;
+}
+
+/* Narrower page than Bootstrap's default (up to 1320px) */
+.container { max-width: 1000px; }
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+  /* Keep the footer at the bottom of the window on short pages */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body > main { flex: 1 0 auto; width: 100%; }
+
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 {
+  color: var(--rc-red);
+  font-weight: 700;
+}
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; }
+
+/* ---- Header ---------------------------------------------------------- */
+
+.site-header {
+  background: #fff;
+  margin-bottom: 2.25rem;
+  /* Stays at the top of the window while the page scrolls */
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  /* Soft drop shadow under the bar (same values as Tailwind's shadow-lg) */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+}
+
+.site-header .navbar {
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+
+.site-header .navbar-brand {
+  color: var(--rc-red);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: normal;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
+.site-header .navbar-brand:hover { text-decoration: none; }
+
+.site-header .navbar-toggler {
+  margin-left: 1rem;
+  border-color: #ddd;
+}
+.site-header .navbar-toggler:focus { box-shadow: none; }
+
+@media (max-width: 575.98px) {
+  .site-header .navbar-brand { font-size: 1.1rem; }
+}
+
+/* Menu links: quiet grey, red when hovered or current */
+.site-header .nav-link {
+  color: #444;
+  font-size: .95rem;
+  font-weight: 400;
+  letter-spacing: .01em;
+  padding-top: .25rem;
+  padding-bottom: .25rem;
+  transition: color .15s;
+}
+.site-header .nav-link:hover,
+.site-header .nav-link:focus {
+  color: var(--rc-red);
+  text-decoration: none;
+}
+.site-header .nav-link.active {
+  color: var(--rc-red);
+  font-weight: 600;
+}
+
+/* Wide screens: name on the left, menu on the right of the same row */
+@media (min-width: 992px) {
+  /* Sit the menu words on the same baseline as the name */
+  .site-header .navbar > .container,
+  .site-header .navbar-collapse,
+  .site-header .navbar-nav { align-items: baseline; }
+  .site-header .navbar-brand { flex: 0 0 auto; }
+  .site-header .navbar-collapse { justify-content: flex-end; }
+  .site-header .navbar-nav { gap: 1.4rem; }
+  .site-header .navbar .nav-link { padding-left: 0; padding-right: 0; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header .navbar-nav { gap: 1rem; }
+}
+
+/* Phones: menu opens as a simple list under the name */
+@media (max-width: 991.98px) {
+  .site-header .navbar-nav { padding-top: .75rem; }
+  .site-header .nav-link { padding-top: .4rem; padding-bottom: .4rem; }
+}
+
+/* Second menu row (publications pages) */
+.subnav {
+  background: #f6f6f6;
+}
+.subnav .container {
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;          /* swipe sideways on phones */
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.subnav .container::-webkit-scrollbar { display: none; }
+/* When the bar is wider than the screen, fade the edge that has more links
+   behind it, so it is clear the bar can be swiped (classes set by a script) */
+.subnav .container.more-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+.subnav .container.more-left {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+          mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+}
+.subnav .container.more-left.more-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+.subnav a {
+  color: #555;
+  font-size: .875rem;
+  padding: .6rem 0;
+  transition: color .15s;
+}
+.subnav a:hover {
+  color: var(--rc-red);
+  text-decoration: none;
+}
+.subnav a.active {
+  color: var(--rc-red);
+  font-weight: 600;
+}
+
+/* ---- Profile block --------------------------------------------------- */
+
+.profile-photo {
+  width: 100%;
+  max-width: 220px;
+}
+
+.profile-name {
+  font-size: 1.75rem;
+  margin-bottom: .25rem;
+}
+
+.profile-postnominals {
+  font-size: 1rem;
+  color: var(--rc-muted);
+  font-weight: 400;
+}
+
+.profile-affiliation { color: var(--rc-muted); margin-bottom: .75rem; }
+.profile-intro { margin-top: .5rem; margin-bottom: 0; }
+
+.profile-details li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: .2rem;
+}
+.profile-details svg {
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  margin: .3em .6em 0 0;
+  color: var(--rc-red);
+}
+
+@media (max-width: 575.98px) {
+  /* Photo above the details on phones, so they get the full width */
+  .profile-photo { max-width: 160px; }
+  .profile-name { font-size: 1.4rem; }
+  .profile-name .profile-postnominals { display: block; }
+  .profile-details { font-size: .9rem; }
+}
+
+.btn-rc {
+  border: 1px solid var(--rc-blue-soft);
+  color: var(--rc-link);
+  background: #fff;
+  font-weight: 600;
+}
+.btn-rc:hover {
+  background: var(--rc-blue);
+  border-color: var(--rc-blue);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---- Sections -------------------------------------------------------- */
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--rc-grey-rule);
+  padding-bottom: .25rem;
+  margin: 2.5rem 0 1rem;
+}
+.section-heading h2 { margin: 0; }
+.section-heading a { font-size: .95rem; }
+
+/* ---- Research highlights -------------------------------------------- */
+
+.topic-card {
+  border: 1px solid var(--rc-grey-rule);
+  border-top: 4px solid var(--rc-blue);
+  height: 100%;
+  background: #fff;
+}
+.topic-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--rc-grey-rule);
+}
+.topic-card .topic-body { padding: .75rem 1rem 1rem; }
+.topic-card h3 { margin-bottom: .35rem; }
+.topic-card p {
+  font-size: .925rem;
+  color: var(--rc-muted);
+  margin: 0;
+}
+
+/* ---- Content carried over from the old pages ------------------------ */
+
+/* Page title at the top of each page (like Vedaldi's "People") */
+main h1 { font-size: 2.25rem; margin-bottom: 1.25rem; letter-spacing: -.01em; }
+@media (max-width: 575.98px) {
+  main h1 { font-size: 1.85rem; }
+}
+main h2 { font-size: 1.3rem; margin-top: 1.5rem; }
+main h3 { font-size: 1.1rem; }
+main h4 { font-size: 1rem; font-weight: 700; margin-top: 1.25rem; }
+
+/* Section headings: one size on every page, publication years included */
+.page-publications h2,
+.page-people h2,
+.page-research h2,
+.page-teaching h2,
+.page-contact h3 { font-size: 1.6rem; }
+
+/* Old pages rely on cellspacing="..." which Bootstrap's reset switches off */
+main table { border-collapse: separate; }
+
+/* Images floated with align="right" in the old markup */
+main img[align="right"] { margin: 0 0 1rem 1.5rem; }
+@media (max-width: 575.98px) {
+  main img[align="right"] { width: 96px; }
+}
+
+/* Publication entries */
+.page-publications h2 {
+  border-bottom: 1px solid var(--rc-grey-rule);
+  padding-bottom: .2rem;
+}
+.page-publications td { line-height: 1.5; }
+/* The old outer wrapper table (its cell-spacing="0" attribute is misspelt,
+   so browsers add 2px around it) must not shift or space anything */
+main.page-publications > table { border-spacing: 0; }
+main.page-publications > table > tbody > tr > td { padding: 0; }
+/* Same gap between the page title and the first year on every page */
+.page-publications h1 { margin-bottom: 1.5rem; }
+main.page-publications > h1 + table > tbody > tr:first-child > td > a:first-of-type > h2 { margin-top: 0; }
+.page-publications img { border: 1px solid var(--rc-grey-rule); }
+
+/* Research topics */
+/* Old markup uses cellspacing="15", which indents everything; line the
+   topics up with the page title and space them with padding instead */
+table.research-topic {
+  border-spacing: 0;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+table.research-topic td { padding: 0 1.5rem .75rem 0; }
+table.research-topic td:last-child { padding-right: 0; }
+table.research-topic h2 { margin-top: 1rem; margin-bottom: .5rem; }
+/* Bullet list centred vertically beside its image */
+table.research-topic tr + tr > td { vertical-align: middle; }
+table.research-topic tr + tr > td > ul { margin-bottom: 0; }
+.research-topic-image { border: 1px solid var(--rc-grey-rule); height: auto; }
+@media (max-width: 575.98px) {
+  table.research-topic, table.research-topic tbody,
+  table.research-topic tr, table.research-topic td { display: block; width: 100% !important; }
+  .research-topic-image { max-width: 100%; }
+}
+
+/* People: the old photo tables laid out as a card grid (Vedaldi-style) */
+.page-people h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1.1rem;
+}
+.page-people h1 + h2 { margin-top: 1.5rem; }
+
+/* Teaching: Undergraduate / Postgraduate are the page's two main sections */
+.page-teaching h2 {
+  margin-top: 2.75rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid #eee;
+}
+.page-teaching h1 + h2 { margin-top: 1rem; }
+.page-teaching h3 { margin-top: 1.5rem; }
+
+table.people-present { display: block; margin: 0 0 1rem; }
+/* Four per row across the full text width; three on tablets, two on phones */
+table.people-present > tbody {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 1.5rem;
+}
+@media (max-width: 767.98px) {
+  table.people-present > tbody { grid-template-columns: repeat(3, 1fr); }
+}
+table.people-present > tbody > tr { display: contents; }
+table.people-present > tbody > tr > td {
+  display: block;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+}
+table.people-present table { max-width: 150px; }
+table.people-present table { width: 100%; border-spacing: 0; }
+table.people-present table td { padding: 0; text-align: left; height: auto; }
+.people-present-image {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .24);
+  transition: box-shadow .15s;
+}
+table.people-present a:hover .people-present-image {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .18), 0 2px 4px rgba(0, 0, 0, .2);
+}
+.people-present-name {
+  color: var(--rc-text);
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1.3;
+  margin-top: .6rem;
+}
+table.people-present a:hover { text-decoration: none; }
+table.people-present a:hover .people-present-name { color: var(--rc-red); }
+
+@media (max-width: 575.98px) {
+  table.people-present > tbody { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; }
+  table.people-present table { max-width: none; }
+  .people-present-image { width: 100%; height: auto; aspect-ratio: 1; }
+}
+
+/* Former members: plain list with hairline rules */
+table.people-past {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-size: .95rem;
+}
+table.people-past td {
+  padding: .45rem 1rem .45rem 0;
+  vertical-align: top;
+  border-bottom: 1px solid #eee;
+}
+table.people-past col:nth-child(1) { width: 13rem; }
+table.people-past col:nth-child(2) { width: 4.5rem; }
+table.people-past col:nth-child(3) { width: auto; }
+table.people-past td:first-child { font-weight: 600; }
+table.people-past td:nth-child(2) { color: var(--rc-muted); text-align: left; }
+@media (max-width: 575.98px) {
+  table.people-past col:nth-child(1) { width: 38%; }
+  table.people-past col:nth-child(2) { width: 3.5rem; }
+}
+
+/* Professional: activities as a list with hairline rules between them
+   (like the former-members list on People); text formatted as before */
+.activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  border-top: 1px solid #eee;
+}
+.activity-list li {
+  padding: .65rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Archive list pages (archive_presentations, archive_public_understanding):
+   a plain list of file names, like the old server's folder listings */
+.archive-back { margin: 0 0 .25rem; font-size: .9rem; }
+.archive-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.archive-list li { padding: .2rem 0; overflow-wrap: anywhere; }
+/* Online publications: one folded section per subfolder */
+.archive-group { border-bottom: 1px solid var(--rc-grey-rule); }
+.archive-group summary {
+  padding: .55rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--rc-red);
+  cursor: pointer;
+}
+.archive-group summary:hover { text-decoration: underline; }
+.archive-group .archive-list { margin: 0 0 .75rem 1.25rem; }
+
+/* Contact: the two places are section headings (h3 in the old markup) */
+.page-contact h3 {
+  margin-top: 2rem;
+  margin-bottom: .6rem;
+}
+.page-contact h1 + h3 { margin-top: 1rem; }
+
+/* Contact tables */
+table.wide-table td { padding: .15rem .75rem .15rem 0; vertical-align: top; }
+/* Contact: both tables (Department, Jesus College) share one label width so
+   their values line up */
+.page-contact table.wide-table td:first-child { width: 8.5rem; white-space: nowrap; }
+
+/* ---- Footer ---------------------------------------------------------- */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.25rem 0 1.5rem;
+  font-size: .9rem;
+  color: var(--rc-muted);
+}
+
+/* University of Cambridge crest to the left of the footer links */
+.site-footer .footer-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+}
+.site-footer .uni-logo { flex: 0 0 auto; }
+.site-footer .uni-logo img { height: 36px; width: auto; display: block; }
+
+@media (max-width: 575.98px) {
+  /* Smaller crest and text on phones so the footer text fits on two lines */
+  .site-footer .footer-inner { gap: .6rem; }
+  .site-footer .uni-logo img { height: 22px; }
+  .site-footer .footer-text { font-size: .75rem; white-space: nowrap; }
+}
+
+/* Archive page: the intro sentence sits directly above its list */
+.page-archive h1 + p { margin-bottom: 0; }

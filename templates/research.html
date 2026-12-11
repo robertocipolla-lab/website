@@ -1,0 +1,26 @@
+<h1>{{ data.title }}</h1>
+{%- for t in data.topics %}
+<p>
+<table class="research-topic" cellspacing="15">
+<tbody>
+<tr>
+<td valign="top" colspan="2">
+<h2>{{ t.title | e }}</h2>
+</td>
+</tr>
+<tr>
+<td valign="top" width="200">
+<img src="{{ t.image | e }}" width="200" alt="{{ t.title | e }}" class="research-topic-image">
+</td>
+<td valign="top" width="100%">
+<ul>
+{%- for link in t.links %}
+<li>{{ link | inline_md }}</li>
+{%- endfor %}
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</p>
+{%- endfor %}

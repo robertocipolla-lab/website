@@ -1,0 +1,44 @@
+<h1>People</h1>
+{%- macro present(heading, people) %}
+{%- if people %}
+<h2>{{ heading }}</h2>
+<table class="people-present" cell-spacing="0" cell-padding="0" cell-border="0">
+{%- for row in people | batch(3) %}
+<tr>
+{%- for p in row %}
+<td align="center"><table cell-spacing="0" cell-padding="0" border="0">
+<tr><td align="center" height="125"><a href="{{ p.get('link', '') | e }}"><img class="people-present-image" src="{{ p.get('photo', '') | e }}" alt="{{ p.name | e }}" height="125"></a></td></tr>
+<tr><td align="center"><a href="{{ p.get('link', '') | e }}"><div class="people-present-name">{{ p.name | e }}</div></a></td></tr>
+</table></td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</table>
+{%- endif %}
+{%- endmacro %}
+{%- macro past(heading, people, last_column) %}
+{%- if people %}
+<h2>{{ heading }}</h2>
+<table class="people-past">
+<colgroup>
+<col width="30%" class="people-past-name" align="left">
+<col width="15%" class="people-past-year" align="center">
+<col width="55%" align="left">
+</colgroup>
+{%- for p in people %}
+<tr>
+<td>{% if p.get('link') %}<a href="{{ p.link | e }}">{{ p.name | e }}</a>{% else %}{{ p.name | e }}{% endif %}</td>
+<td>{{ p.get('year', '') | e }}</td>
+<td>{{ p.get(last_column, '') | e }}</td>
+</tr>
+{%- endfor %}
+</table>
+{%- endif %}
+{%- endmacro %}
+{{ present("Research Staff", data.get("research_staff")) }}
+{{- present("Research Fellows & Associate Members" | e, data.get("research_fellows")) }}
+{{- present("PhD Students", data.get("phd_students")) }}
+{{- present("Secretary" if (data.get("secretaries") or []) | length == 1 else "Secretaries", data.get("secretaries")) }}
+{{- past("PhD Graduates", data.get("phd_graduates"), "thesis") }}
+{{- past("Recent Post Docs", data.get("recent_postdocs"), "institution") }}
+{{- past("Visitors", data.get("visitors"), "institution") }}

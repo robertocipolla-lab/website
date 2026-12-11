@@ -1,0 +1,18 @@
+<p class="archive-back"><a href="archive.html">&larr; Archive</a></p>
+<h1>{{ folder.title | e }}</h1>
+{%- macro files(names, base) %}
+<ul class="archive-list">
+{%- for n in names | sort(case_sensitive=true) %}
+<li><a href="{{ (base ~ (n | urlquote)) | e }}">{{ n | e }}</a></li>
+{%- endfor %}
+</ul>
+{%- endmacro %}
+{%- if folder.get('files') %}
+{{- files(folder.files, base) }}
+{%- endif %}
+{%- for name, names in (folder.get('groups') or {}).items() %}
+<details class="archive-group" id="{{ name | e }}">
+<summary>{{ name | e }}</summary>
+{{- files(names, base ~ (name | urlquote) ~ "/") }}
+</details>
+{%- endfor %}

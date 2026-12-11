@@ -1,0 +1,54 @@
+# Publishes the website on GitHub Pages every time a change is pushed to main.
+#
+# It rebuilds the site from content/ (sh tools/build.sh), so an edit made in
+# the browser on github.com, e.g. a new entry in content/publications.bib,
+# goes live a minute or two after "Commit changes". See EDITING.md.
+#
+# Switching file links to the new file host: set a repository variable
+# FILES_BASE (Settings -> Secrets and variables -> Actions -> Variables), e.g.
+# https://files.robertocipolla.com . While it is unset, links still point to
+# the old Cambridge server.
+#
+# Runs only when the repository is public (GitHub Pages is free only there).
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site
+        run: sh tools/build.sh
+        env:
+          FILES_BASE: ${{ vars.FILES_BASE }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
